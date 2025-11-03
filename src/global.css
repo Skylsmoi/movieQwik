@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* ... other css stuff ... */
+
+/* ... to customize tailwind follow guidelines at https://tailwindcss.com/docs/theme ... */
+
+/* Explicitly registering sources */
+/* @source "../node_modules/@your/ui-lib"; */
+
+/* Setting your base path */
+/* @import "tailwindcss" source("../src"); */
+
+/* Disabling automatic detection of source file */
+/* @import "tailwindcss" source(none); */
