@@ -20,8 +20,8 @@ export default component$(() => {
       <h1>User detail</h1>
       {user.value ? (
         <>
-          <p>Name: {user.value.name}</p>
-          <p>Email: {user.value.email}</p>
+          <p>Login: {user.value.login}</p>
+          {/*<p>Email: {user.value.email}</p>*/}
         </>
       ) : (
         <p>User not found</p>

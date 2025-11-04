@@ -12,8 +12,9 @@ datasource db {
 
 model User {
   id    Int     @id @default(autoincrement())
-  email String  @unique
-  name  String?
+  login  String @unique
+  password String
+  isLoggedIn Boolean
 }
 
 model Movie {
@@ -21,4 +22,11 @@ model Movie {
   title String
   year  Int?
   posterUrl String?
+}
+
+model UserMovieSeen {
+  id    Int     @id @default(autoincrement())
+  userId Int
+  movieId Int
+  isSeen Boolean
 }

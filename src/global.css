@@ -12,3 +12,13 @@
 
 /* Disabling automatic detection of source file */
 /* @import "tailwindcss" source(none); */
+
+button {
+  @apply self-start bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded cursor-pointer;
+}
+
+body {
+  @apply bg-gray-100 flex flex-col;
+  width: 60%;
+  margin: 25px auto;
+}

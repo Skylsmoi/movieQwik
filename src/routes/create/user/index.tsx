@@ -5,14 +5,17 @@ import { PrismaClient } from "@prisma/client";
 export const useCreateUser = routeAction$(
   async (data) => {
     const prisma = new PrismaClient();
+
+    data.isLoggedIn = false
     const user = await prisma.user.create({
       data,
     });
     return user;
   },
   zod$({
-    name: z.string(),
-    email: z.string().email(),
+    login: z.string(),
+    password: z.string(),
+    isLoggedIn: z.coerce.boolean(),
   }),
 );
 
@@ -23,12 +26,13 @@ export default component$(() => {
       <h1>Create User</h1>
       <Form action={createUserAction}>
         <label>
-          Name
-          <input name="name" value={createUserAction.formData?.get("name")} />
+          Login
+          <input name="login" value={createUserAction.formData?.get("login")} />
         </label>
+
         <label>
-          Email
-          <input name="email" value={createUserAction.formData?.get("email")} />
+          Password
+          <input name="password" value={createUserAction.formData?.get("password")} />
         </label>
         <button type="submit">Create</button>
       </Form>

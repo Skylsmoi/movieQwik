@@ -1,8 +1,28 @@
-import { component$ } from "@builder.io/qwik";
-import type { DocumentHead } from "@builder.io/qwik-city";
-import { Link } from '@builder.io/qwik-city';
+import {component$, useSignal, useTask$} from "@builder.io/qwik"
+import type { DocumentHead } from "@builder.io/qwik-city"
+import { Link } from '@builder.io/qwik-city'
+import { useGetUsers } from './users'
 
 export default component$(() => {
+  const userList = useGetUsers()
+  const loggedUser = useSignal<number>(0)
+
+  useTask$(({ track}) => {
+    track(() => userList.value)
+    loggedUser.value = userList.value.find(u => u.isLoggedIn)?.id || 0
+  })
+
+  if (userList.value.length <= 0) {
+    return (
+      <div>
+        There is no users. <br />
+        <Link href="/create/user">
+          <button>Create first user</button>
+        </Link>
+      </div>
+    )
+  }
+
   return (
     <>
       <h1 class="text-4xl pb-5">Hi 👋</h1>
@@ -13,14 +33,9 @@ export default component$(() => {
         Happy coding.
       </div>
 
-      <div class="flex flex-col gap-4">
-        <Link href="/joke">&gt; Joke démo</Link>
-        <Link href="/movieTodo">&gt; Movie Todo</Link>
-        <Link href="/create/movie">&gt; Create Movie</Link>
-      </div>
     </>
-  );
-});
+  )
+})
 
 export const head: DocumentHead = {
   title: "Welcome to Qwik",
@@ -30,4 +45,4 @@ export const head: DocumentHead = {
       content: "Qwik site description",
     },
   ],
-};
+}
